@@ -58,7 +58,7 @@ This document describes two things:
 
       ```sh
       cd tokumxse
-      ln -s $PWD/../ft-index/dbg/install src/third_party/tokuft
+      ln -s $PWD/../ft-index/opt/install src/third_party/tokuft
       ```
 
 4. Finally, invoke `scons` with the magic options:

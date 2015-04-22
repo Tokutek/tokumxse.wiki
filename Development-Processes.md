@@ -4,18 +4,51 @@ This document describes two things:
 
 ## Local Builds
 
-1. First, check out the relevant repos:
-   * [Tokutek/tokumxse](https://github.com/Tokutek/tokumxse)
-   * [Tokutek/ft-index](https://github.com/Tokutek/ft-index)
-   * [Tokutek/jemalloc](https://github.com/Tokutek/jemalloc)
+### Prerequisites:
 
-2. Create a symlink for `jemalloc` and build `ft-index`.  We want to "install" the result somewhere.
+* git
+* cmake >= 2.8.10
+* zlib development files
+* gcc and g++ >= 4.7
+
+### Checkout Repositories
+
+To begin, clone [Tokutek/ft-index](http://github.com/Tokutek/ft-index), [Tokutek/jemalloc](http://github.com/Tokutek/jemalloc) and [Tokutek/tokumxse](http://github.com/Tokutek/tokumxse):
+
+    git clone https://github.com/Tokutek/ft-index
+    git clone https://github.com/Tokutek/jemalloc
+    git clone https://github.com/Tokutek/tokumxse
+
+Now select the relevant git branch or git tag for each repo.  Note: Most git branches are expected to be in flux and possibly unstable.  Stable builds can be created from Release and Release Candidate tags that should match across the above repositories.  To create one of these stable builds check out the most recent stable tag for each repo, for example:
+
+```sh
+cd mongo 
+git checkout tokumxse-1.0.0-rc.4 
+cd ..
+cd ft-index
+git checkout tokumxse-1.0.0-rc.4
+cd ..
+cd jemalloc 
+git checkout tokumxse-1.0.0-rc.4 
+cd ..
+```
+
+### Build the Fractal Tree
+
+First, create a symlink for `jemalloc` inside the fractal tree directory tree.
+
+```sh
+cd ft-index
+ln -s $PWD/../jemalloc third_party/
+cd ..
+```
+
+Now create the build environment for the fractal tree.  You can create either a debug or release version.  Once the respective build directory is assembled by cmake, you can run `make install` to build.  Note: We want to "install" the resultant binaries somewhere specific using the CMAKE_INSTALL_PREFIX argument.
 
    1. For a debug build:
 
       ```sh
       cd ft-index
-      ln -s $PWD/../jemalloc third_party/
       mkdir dbg
       cd dbg
       cmake \
@@ -32,7 +65,6 @@ This document describes two things:
 
       ```sh
       cd ft-index
-      ln -s $PWD/../jemalloc third_party/
       mkdir opt
       cd opt
       cmake \
@@ -45,7 +77,9 @@ This document describes two things:
       make install
       ```
 
-3. Next, make a symlink from inside the `tokumxse` repo to the "install directory" where the built `ft-index` libs live:
+###Symlink the Fractal Tree
+
+Next, make a symlink from inside the `tokumxse` repo to our chosen "install directory" where the recently built `ft-index` libraries live:
 
    1. For a debug build:
 
@@ -61,7 +95,9 @@ This document describes two things:
       ln -s $PWD/../ft-index/opt/install src/third_party/tokuft
       ```
 
-4. Finally, invoke `scons` with the magic options:
+### Build MXSE with SCons
+
+Finally, invoke `scons` from inside the tokumxse repo with the magic options:
 
    ```sh
    scons --extrapath=$PWD/src/third_party/tokuft --tokuft --allocator=jemalloc mongod mongos mongo
@@ -69,13 +105,15 @@ This document describes two things:
 
    If you like, you can add `--dbg=[on|off] --opt=[on|off]` or `-jN` to `scons`.  `--mute` is also quite nice.
 
-5. You can run some C++ unit tests with scons:
+### Testing MXSE
+
+You can run some C++ unit tests with scons:
 
    ```sh
    scons --extrapath=$PWD/src/third_party/tokuft --tokuft --allocator=jemalloc smokeCppUnittests
    ```
 
-6. You can also run some javascript tests with `smoke.py` once `mongod`, `mongos`, and `mongo` are built:
+You can also run some javascript tests with `smoke.py` once `mongod`, `mongos`, and `mongo` are built:
 
    ```sh
    python buildscripts/smoke.py --storageEngine=tokuft jsCore

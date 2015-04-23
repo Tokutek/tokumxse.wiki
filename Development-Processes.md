@@ -15,14 +15,14 @@ This document describes two things:
 
 To begin, clone [Tokutek/ft-index](http://github.com/Tokutek/ft-index), [Tokutek/jemalloc](http://github.com/Tokutek/jemalloc) and [Tokutek/tokumxse](http://github.com/Tokutek/tokumxse):
 
-    git clone https://github.com/Tokutek/ft-index
-    git clone https://github.com/Tokutek/jemalloc
-    git clone https://github.com/Tokutek/tokumxse
+    git clone git@github.com:Tokutek/ft-index
+    git clone git@github.com:Tokutek/jemalloc
+    git clone git@github.com:Tokutek/tokumxse
 
 Now select the relevant git branch or git tag for each repo.  Note: Most git branches are expected to be in flux and possibly unstable.  Stable builds can be created from Release and Release Candidate tags that should match across the above repositories.  To create one of these stable builds check out the most recent stable tag for each repo, for example:
 
 ```sh
-cd mongo 
+cd tokumxse 
 git checkout tokumxse-1.0.0-rc.4 
 cd ..
 cd ft-index

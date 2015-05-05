@@ -97,10 +97,18 @@ Next, make a symlink from inside the `tokumxse` repo to our chosen "install dire
 
 ### Build MXSE with SCons
 
-Finally, invoke `scons` from inside the tokumxse repo with the magic options:
+Finally, invoke `scons` from inside the tokumxse repo with the magic options.  
+
+NOTE: For TokuMX-SE release candidates 4 and lower need to use this SCons line to build:
 
    ```sh
    scons --extrapath=$PWD/src/third_party/tokuft --tokuft --allocator=jemalloc mongod mongos mongo
+   ```
+
+NOTE: Mongo has removed the above option for adding extra directories for linking and header inclusion.  The new API, used for newer TokuMX-SE release candidates, requires different arguments.  You need to use this SCons line to build:
+
+   ```sh
+   scons CPPPATH=$PWD/src/third_party/tokuft/include LIBPATH=$PWD/src/third_party/tokuft/lib --tokuft --allocator=jemalloc mongod mongos mongo
    ```
 
    If you like, you can add `--dbg=[on|off] --opt=[on|off]` or `-jN` to `scons`.  `--mute` is also quite nice.

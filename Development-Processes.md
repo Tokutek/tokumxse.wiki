@@ -103,7 +103,7 @@ Next, make a symlink from inside the `tokumxse` repo to our chosen "install dire
 
 ### Build MXSE with SCons
 
-Finally, invoke `scons` from inside the tokumxse repo with the magic options.  
+Finally, invoke `scons` from inside the tokumxse repo with the following options;
 
 NOTE: For TokuMX-SE release candidates 4 and lower need to use this SCons line to build:
 

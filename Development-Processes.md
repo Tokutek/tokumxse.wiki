@@ -10,6 +10,7 @@ This document describes two things:
 * cmake >= 2.8.10
 * zlib development files
 * gcc and g++ >= 4.7
+* scons
 
 ### Checkout Repositories
 

@@ -9,7 +9,7 @@ This document describes two things:
 * git
 * cmake >= 2.8.10
 * zlib development files
-* gcc and g++ >= 4.7
+* gcc and g++ >= 4.8.2
 * scons
 
 ### Checkout Repositories
